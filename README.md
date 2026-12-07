@@ -177,8 +177,11 @@ npm packages and the GitHub Actions versions.
 - **2026-11-15:** the deploy workflow now asks `setup-node` for the latest Node 22 patch (`check-latest: true`),
   because the runner's cached Node 22 patch was older than Astro supports and deploys had stopped publishing
   (PR #180).
-- The S3 sync steps in `deploy.yml` overlap on purpose: later steps re-upload files the earlier steps already
-  set, to give each file type its cache lifetime. Changing the order changes the cache headers.
+- The S3 sync steps in `deploy.yml` overlap on purpose, and the first step that uploads a file sets its cache
+  header. `aws s3 sync` skips a file whose S3 copy is the same size and newer than the local file, so the last
+  step ("Sync remaining files", all of `dist/`) leaves the files earlier steps uploaded alone and only gives the
+  rest the one-day lifetime. The step order matters for that reason: move a step after "Sync remaining files"
+  and its files get the one-day header instead of their own.
 - The deploy invalidates `/*` on every run, so changes are visible within minutes, not hours.
 - Pagefind indexes only `/blog/**` pages (`postbuild` in `package.json`), so the home, category and tag pages
   never appear in search results.
