@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "astro": "^7.4.13",
-    "@astrojs/rss": "^4.0.19",
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.6"
   },
   "devDependencies": {
