@@ -52,7 +52,6 @@ flowchart LR
 | `.github/workflows/` | CI: deploy and Dependabot auto-merge (see below). |
 | `.github/dependabot.yml` | Weekly dependency update settings. |
 | `CLAUDE.md` | Notes for AI coding agents; overlaps with this README. |
-| `config.toml`, `archetypes/`, `content/`, `themes/` | Leftovers from an earlier Hugo version of the site. Not used by the Astro build (see Gotchas). |
 
 ### Post format
 
@@ -164,8 +163,9 @@ npm packages and the GitHub Actions versions.
 ## Gotchas and history
 
 - **2020-09-30 / 2026-01-09:** an earlier attempt to put the blog on Hugo (theme `hugo-geekblog`, a single
-  placeholder post dated 2020-09-30) arrived with the initial commit on 2026-01-09. `config.toml`,
-  `archetypes/`, `content/` and `themes/` are left from it. Astro ignores them, so they can be deleted.
+  placeholder post dated 2020-09-30) arrived with the initial commit on 2026-01-09. Its leftover files
+  (`config.toml`, `archetypes/`, `content/`, `themes/`) were never read by the Astro build and were deleted on
+  2026-12-14; the built site was byte-for-byte the same before and after.
 - **2026-02-08:** the WordPress posts were extracted to Markdown and the Astro site and CDK stack were built. The
   same day, redirects from the old WordPress URLs (`/2011/04/slug/`) to `/blog/slug/` were removed on purpose:
   the blog had been dormant since 2014, so the old URLs were not worth keeping. The `aliases` field in each post
